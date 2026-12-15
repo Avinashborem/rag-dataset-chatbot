@@ -171,8 +171,12 @@ Useful on computers that block PyTorch/FAISS (this project was verified this way
    echo "GROQ_API_KEY=your_key_here" > .env
    python -m pytest -q
    python -m eval.run_eval
-   python -m streamlit run app.py --server.headless true --server.address 0.0.0.0
+   bash start.sh   # shortcut for: python -m streamlit run app.py --server.headless true --server.address 0.0.0.0
    ```
 3. Open the **Ports** tab (next to Terminal), find port **8501**, and click the **globe icon** to open the app.
    Do not use the `localhost` / `Network URL` / `External URL` printed in the terminal - those are internal to the cloud machine.
 4. If the page is empty, check the app is still running: `curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8501` should print `200`.
+
+> **Tip:** the repo includes a `.devcontainer/` config, so a new codespace installs the requirements and forwards
+> port 8501 automatically, and `start.sh` is a shortcut for the run command. Instead of creating `.env`, you can store
+> your key as a Codespaces secret named `GROQ_API_KEY` (GitHub → Settings → Codespaces → Secrets).
