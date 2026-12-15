@@ -47,9 +47,10 @@ Grounded prompt (context only + strict rules) ──► LLM (Groq / Ollama) ─�
 2. **Prompt guardrail** - when context *is* retrieved, the prompt forces the model to use only that context and to output the
    exact refusal sentence if the answer is missing. Temperature is 0.
 
-### Why hybrid retrieval?
-Embeddings capture meaning (*"live on campus"* ≈ *"hostel"*), BM25 catches exact terms (names, numbers, codes). Blending both
-is more robust than either alone; the Evaluation page lets you compare semantic-only against hybrid.
+### Why hybrid retrieval is available but off by default
+Embeddings capture meaning (*"live on campus"* ≈ *"hostel"*), BM25 catches exact terms (names, numbers, codes), and the app
+can blend them with the sidebar's keyword-weight slider. On this dataset, however, the evaluation showed that keyword
+scores hurt heavily reworded questions, so the final default is **pure semantic search (α = 0)** - see *Retrieval tuning* below.
 
 ## Project structure
 
@@ -129,6 +130,7 @@ The 15 questions cover five **factual**, five **paraphrased** (different wording
 
 - **Cosine threshold is per embedding model** (BGE scores higher overall than MiniLM); it is adjustable in the sidebar.
 - `IndexFlatIP` is exact search - ideal for FAQ-sized data. For millions of rows, swap in `IndexHNSWFlat` or `IndexIVFFlat`.
+- If FAISS cannot be loaded (e.g. a locked-down Windows PC), the app automatically falls back to an exact NumPy cosine search that returns the same results; the sidebar shows which backend is active.
 - Answers are scored automatically by keyword match + refusal detection; it is a strong signal, not a substitute for reading the report.
 - The LLM can occasionally cite a wrong `[S#]` tag; the full retrieved context is always shown so answers can be verified.
 
