@@ -40,7 +40,7 @@ if st.button("Compare embedding models"):
     for n, (label, model) in enumerate(EMBEDDING_MODELS.items()):
         store = get_store(model, fingerprint(docs, model), docs)
         thr = DEFAULT_THRESHOLDS.get(model, 0.3)
-        for alpha in (0.0, cfg["alpha"]):
+        for alpha in (0.0, 0.3):
             hits, rr, top1_scores = 0, 0.0, []
             for q in answerable:
                 ids = [c.document.metadata["row_id"] for c in store.search(q["question"], cfg["top_k"], alpha)]

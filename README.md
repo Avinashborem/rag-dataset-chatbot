@@ -139,3 +139,23 @@ The 15 questions cover five **factual**, five **paraphrased** (different wording
 | Evaluation page | Dataset cleaning |
 |---|---|
 | ![eval](screenshots/03_evaluation.png) | ![data](screenshots/04_dataset.png) |
+
+## Retrieval tuning (what the evaluation showed)
+
+The 15-question test set was run with different settings (`python -m eval.run_eval --alpha ... --embedding ...`):
+
+| Setting | Overall accuracy | Retrieval hit-rate | MRR | Refusal accuracy |
+|---|---|---|---|---|
+| MiniLM, hybrid α=0.3 (initial) | 80.0% | 70% | 0.700 | 100% |
+| BGE-small, hybrid α=0.3 | 80.0% | 70% | 0.700 | 100% |
+| MPNet, hybrid α=0.3 | 73.3% | 70% | 0.700 | 80% |
+| MiniLM, hybrid α=0.1 | 100% | 100% | 0.858 | 100% |
+| **MiniLM, pure semantic α=0** (final default) | **100%** | **100%** | **0.933** | **100%** |
+
+**Finding:** three different embedding models failed the same three heavily reworded questions, so the
+embedding model was not the problem. The keyword (BM25) component was. Its score is normalised so the best
+keyword match always gets 1.0, which outweighs small differences in cosine similarity and pulls in records
+that share a word like "exams" or "room" but not the meaning. Lowering the keyword weight fixed all three.
+
+**Caveat:** the setting was tuned on this 15-question set, which is small, so the 100% should be read as
+"works well on this dataset", not as a general guarantee. Hybrid search remains available through the sidebar slider.

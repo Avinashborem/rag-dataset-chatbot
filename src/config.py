@@ -55,7 +55,7 @@ class Settings:
     # Cosine-similarity floor. Below this, we refuse WITHOUT calling the LLM (hard guardrail).
     min_similarity: float = 0.30
     # Weight of BM25 keyword search in hybrid retrieval (0 = pure semantic).
-    hybrid_alpha: float = 0.3
+    hybrid_alpha: float = 0.0
     temperature: float = 0.0
 
 
