@@ -159,3 +159,20 @@ that share a word like "exams" or "room" but not the meaning. Lowering the keywo
 
 **Caveat:** the setting was tuned on this 15-question set, which is small, so the 100% should be read as
 "works well on this dataset", not as a general guarantee. Hybrid search remains available through the sidebar slider.
+
+## Running in GitHub Codespaces (no local install needed)
+
+Useful on computers that block PyTorch/FAISS (this project was verified this way).
+
+1. On the repo page click **Code → Codespaces → Create codespace on main**, and open it in the browser or in VS Code.
+2. In the codespace terminal:
+   ```bash
+   pip install -r requirements.txt
+   echo "GROQ_API_KEY=your_key_here" > .env
+   python -m pytest -q
+   python -m eval.run_eval
+   python -m streamlit run app.py --server.headless true --server.address 0.0.0.0
+   ```
+3. Open the **Ports** tab (next to Terminal), find port **8501**, and click the **globe icon** to open the app.
+   Do not use the `localhost` / `Network URL` / `External URL` printed in the terminal - those are internal to the cloud machine.
+4. If the page is empty, check the app is still running: `curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8501` should print `200`.
