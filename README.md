@@ -1,5 +1,7 @@
 # 🎓 RAG Dataset Chatbot
 
+**Live demo:** https://rag-datasetchatbot.streamlit.app
+
 A Retrieval-Augmented Generation (RAG) chatbot that answers questions **strictly from a supplied dataset** (a college FAQ).
 If the dataset does not contain the answer, it says so instead of guessing.
 
